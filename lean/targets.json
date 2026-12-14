@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-125423-F29E-GordonGameCyclicRemotenessThroughOrderEighteen",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "23e3c8dec3cf8e1ca5dbc42990201e400c6e4cd37e2cf0e30d76e67c5f710b31",
+      "source": {
+        "revision": "a6803e95f1ff5cc33bcf02893462db77c4bbabd8",
+        "path": "README.md",
+        "sha256": "1d2e840f699535d849f1f848a4cc019527382521211524a3996ff8136917dcd1",
+        "authors": [
+          "Tong Niu"
+        ],
+        "locator": "Page 7, Section 5.2, optimal remoteness",
+        "prior_credit": "Tong Niu, study of the Gordon game on small finite groups, first arXiv edition, December 2026."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each cyclic order $n$ from $10$ through $18$, the winner can force the play to end by depth $n-3$ and cannot force it to end by depth $n-4$.",
+          "title": "Optimal duration of cyclic Gordon games of orders ten through eighteen",
+          "value": "The proposition characterizes both sides of the optimal-duration threshold."
+        },
+        "zh": {
+          "statement": "对每个满足 $10\\le n\\le 18$ 的循环阶数，胜方能保证在第 $n-3$ 步以内结束，但无法保证在第 $n-4$ 步以内结束。",
+          "title": "十至十八阶循环 Gordon 游戏的最优时长",
+          "value": "这条命题给出最优时长阈值内外的两个条件。"
+        }
+      }
+    }
+  }
 }
