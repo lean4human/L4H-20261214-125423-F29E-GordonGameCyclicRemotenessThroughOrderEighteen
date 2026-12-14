@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "十阶比较七步和六步，截止时须确实无步可走。",
+      "clause": "source-claim",
+      "conclusion": "可在群阶减三步内强制结束，减四步则不能。",
+      "definitions": "胜方轮次选择存在的合法步，败方轮次检查所有应手。",
+      "dependencies": "截止时间谓词在零步检查终止，两个相邻期限锁定最优值。",
+      "hypotheses": "偶数阶取先手为胜者，奇数阶取后手，符合表一。",
+      "nonvacuity": "九个循环群均有零起点和至少一个非零开局。",
+      "quantifiers": "阶数遍历十到十八的九个整数，包含两端。",
+      "scope_and_credit": "第七页报告有限范围的最优时长，没有外推更大阶。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dcfaaed6ccae91c1a898049221fbdb8a4cdf9b69e54c5f473cbdfd3085295879",
+  "repository": "lean4human/L4H-20261214-125423-F29E-GordonGameCyclicRemotenessThroughOrderEighteen",
+  "reviewer_operation": "site-review-v4URb0QsDkE2dY20MUcpUEaFbFAYJv7zkGRTIaht5M0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "阶数遍历十到十八的九个整数，包含两端。胜方轮次选择存在的合法步，败方轮次检查所有应手。偶数阶取先手为胜者，奇数阶取后手，符合表一。可在群阶减三步内强制结束，减四步则不能。十阶比较七步和六步，截止时须确实无步可走。九个循环群均有零起点和至少一个非零开局。截止时间谓词在零步检查终止，两个相邻期限锁定最优值。第七页报告有限范围的最优时长，没有外推更大阶。",
+  "source_digest": "1d2e840f699535d849f1f848a4cc019527382521211524a3996ff8136917dcd1",
+  "target_id": "proposition"
+}

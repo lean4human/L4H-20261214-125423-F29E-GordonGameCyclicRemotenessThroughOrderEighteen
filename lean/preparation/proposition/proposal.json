@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "remoteness",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  gordonCyclicRemoteness",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-a6803e95f1ff5cc33bcf02893462db77c4bbabd8",
+  "reading": {
+    "en": {
+      "contribution": "The proposition characterizes both sides of the optimal-duration threshold.",
+      "credit": "Tong Niu, study of the Gordon game on small finite groups, first arXiv edition, December 2026.",
+      "motivation": "The proposition characterizes both sides of the optimal-duration threshold.",
+      "statement": "For each cyclic order $n$ from $10$ through $18$, the winner can force the play to end by depth $n-3$ and cannot force it to end by depth $n-4$.",
+      "title": "Optimal duration of cyclic Gordon games of orders ten through eighteen"
+    },
+    "zh": {
+      "contribution": "这条命题给出最优时长阈值内外的两个条件。",
+      "credit": "Tong Niu，关于小有限群上 Gordon 游戏的研究，二〇二六年十二月 arXiv 首版。",
+      "motivation": "这条命题给出最优时长阈值内外的两个条件。",
+      "statement": "对每个满足 $10\\le n\\le 18$ 的循环阶数，胜方能保证在第 $n-3$ 步以内结束，但无法保证在第 $n-4$ 步以内结束。",
+      "title": "十至十八阶循环 Gordon 游戏的最优时长"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-125423-F29E-GordonGameCyclicRemotenessThroughOrderEighteen",
+  "review_scope": {
+    "boundary_cases": "Check the original order and inclusivity of each finite range. Terminal means the next player has no legal move.",
+    "correspondence": {
+      "conclusion": "For each cyclic order $n$ from $10$ through $18$, the winner can force the play to end by depth $n-3$ and cannot force it to end by depth $n-4$.",
+      "correspondence": "The proposition characterizes both sides of the optimal-duration threshold.",
+      "definitions": "Two alternating win-by-deadline propositions distinguish the stated threshold from the immediately preceding one.",
+      "hypotheses": "The deadline counts completed legal moves from the identity. For these orders the winning side is White at even order and Black at odd order, as in Table 1.",
+      "reviewer": "site-review-v4URb0QsDkE2dY20MUcpUEaFbFAYJv7zkGRTIaht5M0",
+      "scope": "Page 7, Section 5.2, optimal remoteness",
+      "source_statement": "remoteness"
+    },
+    "dependencies": "Lean and Mathlib finite sets, finite types and natural number arithmetic.",
+    "domains": "Finite groups represented by tables or explicit finite operations. Cyclic groups are additive residue groups.",
+    "nonvacuity": "The concrete groups and game starts exist for each specified order. The prime conjecture includes every prime past five.",
+    "preparer": "site-publication-a6803e95f1ff5cc33bcf02893462db77c4bbabd8",
+    "reviewer": "site-review-v4URb0QsDkE2dY20MUcpUEaFbFAYJv7zkGRTIaht5M0",
+    "source_sha256": "1d2e840f699535d849f1f848a4cc019527382521211524a3996ff8136917dcd1",
+    "target_digest": "23e3c8dec3cf8e1ca5dbc42990201e400c6e4cd37e2cf0e30d76e67c5f710b31"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tong Niu"
+    ],
+    "locator": "Page 7, Section 5.2, optimal remoteness",
+    "path": "README.md",
+    "prior_credit": "Tong Niu, study of the Gordon game on small finite groups, first arXiv edition, December 2026.",
+    "revision": "a6803e95f1ff5cc33bcf02893462db77c4bbabd8",
+    "sha256": "1d2e840f699535d849f1f848a4cc019527382521211524a3996ff8136917dcd1"
+  },
+  "source_digest": "1d2e840f699535d849f1f848a4cc019527382521211524a3996ff8136917dcd1",
+  "sources": {
+    "README.md": {
+      "sha256": "1d2e840f699535d849f1f848a4cc019527382521211524a3996ff8136917dcd1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef gordonLegal {G : Type*} [DecidableEq G] (advance : G → G → G)\n    (current : G) (visited used : Finset G) (step : G) : Prop :=\n  step ∉ used ∧ advance current step ∉ visited\n\ndef gordonWins {G : Type*} [DecidableEq G] (advance : G → G → G) :\n    ℕ → G → Finset G → Finset G → Prop\n  | 0, _, _, _ => False\n  | fuel + 1, current, visited, used =>\n      ∃ step, gordonLegal advance current visited used step ∧\n        ¬ gordonWins advance fuel (advance current step)\n          (insert (advance current step) visited) (insert step used)\n\ndef gordonFirstWins {G : Type*} [Fintype G] [DecidableEq G]\n    (advance : G → G → G) (identity : G) : Prop :=\n  gordonWins advance (Fintype.card G) identity {identity} ∅\n\ndef gordonWinsBy {G : Type*} [DecidableEq G] (advance : G → G → G) :\n    Bool → ℕ → G → Finset G → Finset G → Prop\n  | winnerToMove, 0, current, visited, used =>\n      winnerToMove = false ∧ ∀ step, ¬ gordonLegal advance current visited used step\n  | true, fuel+1, current, visited, used =>\n      ∃ step, gordonLegal advance current visited used step ∧\n        gordonWinsBy advance false fuel (advance current step)\n          (insert (advance current step) visited) (insert step used)\n  | false, fuel+1, current, visited, used =>\n      ∀ step, gordonLegal advance current visited used step →\n        gordonWinsBy advance true fuel (advance current step)\n          (insert (advance current step) visited) (insert step used)\n\ndef gordonCyclicRemoteness : Prop :=\n  ∀ n : ℕ, 10 ≤ n → n ≤ 18 →\n    let isWhite := decide (n % 2 = 0)\n    gordonWinsBy (G := ZMod n) (· + ·) isWhite (n-3) 0 {0} ∅ ∧\n      ¬ gordonWinsBy (G := ZMod n) (· + ·) isWhite (n-4) 0 {0} ∅\n\ndef gordonFatAfter {G : Type*} [DecidableEq G] (advance : G → G → G)\n    (finalDepth radius : ℕ) :\n    Bool → ℕ → ℕ → G → Finset G → Finset G → Prop\n  | winnerToMove, 0, _, current, visited, used =>\n      winnerToMove = false ∧ ∀ step, ¬ gordonLegal advance current visited used step\n  | true, fuel+1, depth, current, visited, used =>\n      let allowed := fun step =>\n        gordonLegal advance current visited used step ∧\n        gordonFatAfter advance finalDepth radius false fuel (depth+1) (advance current step)\n          (insert (advance current step) visited) (insert step used)\n      (∃ step, allowed step) ∧\n        ((1 < depth ∧ depth + radius < finalDepth) →\n          ∃ a b, a ≠ b ∧ allowed a ∧ allowed b)\n  | false, fuel+1, depth, current, visited, used =>\n      ∀ step, gordonLegal advance current visited used step →\n        gordonFatAfter advance finalDepth radius true fuel (depth+1) (advance current step)\n          (insert (advance current step) visited) (insert step used)\n\ndef gordonFatGrid : Prop :=\n  ∀ n ∈ ([10,11,12,13,14,15,16,17,18] : List ℕ), ∀ r ∈ ([4,6,8,10] : List ℕ),\n    gordonFatAfter (G := ZMod n) (· + ·) (n-1) r (decide (n%2=0)) n 0 0 {0} ∅ ↔\n      (r = 6 ∧ n = 11) ∨ (r = 8 ∧ n ≤ 13) ∨ (r = 10 ∧ n ≤ 14)\n\ndef gordonNormalizedBlackWinningReplies (p : ℕ) : Set (ZMod p) :=\n  {d | gordonLegal (· + ·) 1 {0,1} {1} d ∧\n    ¬ gordonWins (· + ·) (p-2) (1+d) {0,1,1+d} {1,d}}\n\ndef gordonPublishedReplyCounts : Prop :=\n  (gordonNormalizedBlackWinningReplies 7).ncard = 2 ∧\n  (gordonNormalizedBlackWinningReplies 11).ncard = 7 ∧\n  (gordonNormalizedBlackWinningReplies 13).ncard = 7 ∧\n  (gordonNormalizedBlackWinningReplies 17).ncard = 12 ∧\n  (gordonNormalizedBlackWinningReplies 19).ncard = 16\n\ndef wishpool_target_prop : Prop :=\n  gordonCyclicRemoteness\n",
+    "state": "preparing",
+    "target_digest": "23e3c8dec3cf8e1ca5dbc42990201e400c6e4cd37e2cf0e30d76e67c5f710b31"
+  },
+  "target_id": "proposition"
+}
