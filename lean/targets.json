@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "23e3c8dec3cf8e1ca5dbc42990201e400c6e4cd37e2cf0e30d76e67c5f710b31",
-      "source": {
-        "revision": "a6803e95f1ff5cc33bcf02893462db77c4bbabd8",
-        "path": "README.md",
-        "sha256": "1d2e840f699535d849f1f848a4cc019527382521211524a3996ff8136917dcd1",
-        "authors": [
-          "Tong Niu"
-        ],
-        "locator": "Page 7, Section 5.2, optimal remoteness",
-        "prior_credit": "Tong Niu, study of the Gordon game on small finite groups, first arXiv edition, December 2026."
-      },
       "reading": {
         "en": {
           "statement": "For each cyclic order $n$ from $10$ through $18$, the winner can force the play to end by depth $n-3$ and cannot force it to end by depth $n-4$.",
@@ -35,7 +23,43 @@
           "title": "十至十八阶循环 Gordon 游戏的最优时长",
           "value": "这条命题给出最优时长阈值内外的两个条件。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Check the original order and inclusivity of each finite range. Terminal means the next player has no legal move.",
+        "correspondence": {
+          "conclusion": "For each cyclic order $n$ from $10$ through $18$, the winner can force the play to end by depth $n-3$ and cannot force it to end by depth $n-4$.",
+          "correspondence": "The proposition characterizes both sides of the optimal-duration threshold.",
+          "definitions": "Two alternating win-by-deadline propositions distinguish the stated threshold from the immediately preceding one.",
+          "hypotheses": "The deadline counts completed legal moves from the identity. For these orders the winning side is White at even order and Black at odd order, as in Table 1.",
+          "reviewer": "site-review-v4URb0QsDkE2dY20MUcpUEaFbFAYJv7zkGRTIaht5M0",
+          "scope": "Page 7, Section 5.2, optimal remoteness",
+          "source_statement": "remoteness"
+        },
+        "dependencies": "Lean and Mathlib finite sets, finite types and natural number arithmetic.",
+        "domains": "Finite groups represented by tables or explicit finite operations. Cyclic groups are additive residue groups.",
+        "evidence": {
+          "audit_sha256": "42b10061ccd6eaf5f071267e4214697ff7f23c5b32b4acddb074de4cdbae503f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dcfaaed6ccae91c1a898049221fbdb8a4cdf9b69e54c5f473cbdfd3085295879"
+        },
+        "nonvacuity": "The concrete groups and game starts exist for each specified order. The prime conjecture includes every prime past five.",
+        "preparer": "site-publication-a6803e95f1ff5cc33bcf02893462db77c4bbabd8",
+        "reviewer": "site-review-v4URb0QsDkE2dY20MUcpUEaFbFAYJv7zkGRTIaht5M0",
+        "source_sha256": "1d2e840f699535d849f1f848a4cc019527382521211524a3996ff8136917dcd1",
+        "target_digest": "23e3c8dec3cf8e1ca5dbc42990201e400c6e4cd37e2cf0e30d76e67c5f710b31"
+      },
+      "source": {
+        "authors": [
+          "Tong Niu"
+        ],
+        "locator": "Page 7, Section 5.2, optimal remoteness",
+        "path": "README.md",
+        "prior_credit": "Tong Niu, study of the Gordon game on small finite groups, first arXiv edition, December 2026.",
+        "revision": "a6803e95f1ff5cc33bcf02893462db77c4bbabd8",
+        "sha256": "1d2e840f699535d849f1f848a4cc019527382521211524a3996ff8136917dcd1"
+      },
+      "state": "ready",
+      "target_digest": "23e3c8dec3cf8e1ca5dbc42990201e400c6e4cd37e2cf0e30d76e67c5f710b31"
     }
   }
 }
